@@ -1,6 +1,6 @@
 ---
 name: youtube-notes-chrome
-description: "Convert YouTube videos to structured Chinese Markdown notes with local screenshots. Use when a user provides a YouTube URL and asks for: notes, 笔记, 总结, 要点, formatted notes with screenshots, or detailed video summaries. Two-phase workflow: (1) fetch transcript via youtube-transcript skill and convert to Chinese Markdown notes with screenshot placeholders, (2) download video locally and extract frames via ffmpeg, then replace placeholders with local image references."
+description: "Convert YouTube videos to structured Chinese Markdown notes with local screenshots. Use when a user provides a YouTube URL and asks for: notes, 笔记, 总结, 要点, formatted notes with screenshots, or detailed video summaries. Two-phase workflow: (1) fetch transcript via bundled youtube-transcript and convert to Chinese Markdown notes with screenshot placeholders, (2) download video locally and extract frames via ffmpeg, then replace placeholders with local image references."
 ---
 
 # YouTube 笔记 (截图版)
@@ -28,10 +28,10 @@ description: "Convert YouTube videos to structured Chinese Markdown notes with l
 
 ## 第一步：获取字幕并生成笔记
 
-使用 `youtube-transcript` 技能获取字幕：
+使用内嵌的 `youtube-transcript` 获取字幕：
 
 ```bash
-python -X utf8 scripts/get_transcript.py "<youtube-url>"
+python -X utf8 youtube-transcript/scripts/get_transcript.py "<youtube-url>"
 ```
 
 输出格式示例（每行带时间戳）：
@@ -155,7 +155,7 @@ Screenshot-[05:30]
 
 ## 资源
 
-本技能依赖以下外部技能/工具：
-- `youtube-transcript` — 获取 YouTube 视频字幕
-- `yt-dlp` — 下载 YouTube 视频到本地
-- `ffmpeg` 或 `imageio-ffmpeg` — 从本地视频提取关键帧
+本技能内嵌以下工具：
+- `youtube-transcript/` — 获取 YouTube 视频字幕（已内嵌，无需外部依赖）
+- `yt-dlp` — 下载 YouTube 视频到本地（需单独安装）
+- `ffmpeg` 或 `imageio-ffmpeg` — 从本地视频提取关键帧（需单独安装）

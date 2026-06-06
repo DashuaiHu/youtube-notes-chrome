@@ -1,0 +1,4 @@
+﻿interface:
+  display_name: "YouTube Transcript"
+  short_description: "Fetch YouTube video transcripts with timestamps from any YouTube URL or video ID"
+  default_prompt: "Extract the YouTube transcript from this video URL"
